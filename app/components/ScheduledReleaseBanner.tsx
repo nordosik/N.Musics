@@ -100,8 +100,15 @@ export default function ScheduledReleaseBanner() {
             <div className="absolute left-0 top-0 bottom-0 w-1 bg-white/50 shadow-[0_0_10px_rgba(255,255,255,0.5)] z-10" />
 
             {/* Обложка */}
-            <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 border border-white/10 shadow-lg relative z-10">
-              <img src={release.cover_url || '/default.png'} alt={release.title} className="w-full h-full object-cover" />
+            <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 border border-white/10 shadow-lg relative z-10 transition-transform duration-300 hover:scale-110">
+              <img
+                src={release.cover_url || '/default.png'}
+                alt={release.title}
+                className="w-full h-full object-cover select-none"
+                style={{ imageRendering: 'auto' }} // Оставляем авто-сглаживание, но без артефактов
+                draggable={false}
+                onDragStart={(e) => e.preventDefault()}
+              />
             </div>
 
             {/* Инфо */}
